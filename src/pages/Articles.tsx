@@ -10,6 +10,9 @@ const Articles = () => {
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
   const [isClosing, setIsClosing] = useState(false);
   const [markdownContent, setMarkdownContent] = useState<string | null>(null);
+  const [sortKey, setSortKey] = useState<string>('date');
+  const [sortOrder, setSortOrder] = useState<string>('asc');
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const navigate = useNavigate();
 
   const handleArticleClick = (article: Article) => {
@@ -35,6 +38,28 @@ const Articles = () => {
     setMarkdownContent(text);
   };
 
+  const sortArticles = (articles: Article[]) => {
+    const sortedArticles = [...articles];
+    return sortedArticles.sort((a, b) => {
+      let comparison = 0;
+      if (sortKey === 'date') {
+        comparison = new Date(a.date).getTime() - new Date(b.date).getTime();
+      } else if (sortKey === 'title') {
+        comparison = a.title.localeCompare(b.title);
+      } else if (sortKey === 'filename') {
+        comparison = a.filename.localeCompare(b.filename);
+      }
+      return sortOrder === 'asc' ? comparison : -comparison;
+    });
+  };
+
+  const filterArticles = (articles: Article[]) => {
+    return articles.filter((article) => {
+      const query = searchQuery.toLowerCase();
+      return article.title.toLowerCase().includes(query) || article.filename.toLowerCase().includes(query);
+    });
+  };
+
   useEffect(() => {
     if (selectedArticle) {
       readMarkdown(selectedArticle);
@@ -44,9 +69,35 @@ const Articles = () => {
   return (
     <div className="container mx-auto p-4 max-w-5xl">
       <title>記事 - 修道物理班</title>
-      <h1 className="text-3xl font-bold mb-4">記事一覧</h1>
+      <div className="flex justify-between items-center mb-4">
+        <h1 className="text-3xl font-bold">記事一覧</h1>
+        <div className="flex items-center">
+          <input
+            type="text"
+            placeholder="検索..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="border p-2 rounded mr-2"
+          />
+          <select
+            value={`${sortKey}-${sortOrder}`}
+            onChange={(e) => {
+              const [key, order] = e.target.value.split('-');
+              setSortKey(key);
+              setSortOrder(order);
+            }}
+            className="border p-2 rounded">
+            <option value="date-asc">作成日 昇順</option>
+            <option value="date-desc">作成日 降順</option>
+            <option value="title-asc">タイトル 昇順</option>
+            <option value="title-desc">タイトル 降順</option>
+            <option value="filename-asc">ファイル名 昇順</option>
+            <option value="filename-desc">ファイル名 降順</option>
+          </select>
+        </div>
+      </div>
       <ul className="space-y-4">
-        {articles.map((article) => (
+        {sortArticles(filterArticles(articles)).map((article) => (
           <li key={uuid()} className="p-4 border rounded shadow cursor-pointer" onClick={() => handleArticleClick(article)}>
             <h2 className="text-2xl font-semibold">{article.title}</h2>
             <p className="mt-2 text-gray-700">{truncateContent(article.subtitle)}</p>
@@ -71,6 +122,6 @@ const Articles = () => {
       )}
     </div>
   );
-}
+};
 
 export default Articles;
