@@ -36,7 +36,7 @@ const Articles = () => {
   const filterArticles = (articles: Article[]) => {
     return articles.filter((article) => {
       const query = searchQuery.toLowerCase();
-      return article.title.toLowerCase().includes(query) || article.filename.toLowerCase().includes(query);
+      return article.title.toLowerCase().includes(query) || article.filename.toLowerCase().includes(query) || article.subtitle.toLowerCase().includes(query);
     });
   };
 
