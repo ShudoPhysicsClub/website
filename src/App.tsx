@@ -13,7 +13,7 @@ function App() {
     <>
       <Header />
 
-      <main className='main-contents mb-[10vh]'>
+      <main className="main-contents mb-[10vh]">
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />

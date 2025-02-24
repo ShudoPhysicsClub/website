@@ -1,6 +1,6 @@
 import { ReactElement } from 'react';
 import { BsTwitterX, BsGithub, BsPeople, BsBriefcase, BsNewspaper } from 'react-icons/bs';
-import { BiHome } from "react-icons/bi";
+import { BiHome } from 'react-icons/bi';
 
 const items: { name: string; link: string; icon: ReactElement }[] = [
   {
