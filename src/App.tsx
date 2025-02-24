@@ -6,6 +6,7 @@ import Index from './pages/Index';
 import Articles from './pages/Articles';
 import ArticlePage from './pages/ArticlePage';
 import WIP from './pages/WIP';
+import _404 from './pages/404';
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           <Route path="/article/:articleId" element={<ArticlePage />} />
           <Route path="/works" element={<WIP />} />
           <Route path="/members" element={<WIP />} />
+          <Route path="*" element={<_404 />} />
         </Routes>
       </BrowserRouter>
 
