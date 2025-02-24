@@ -36,7 +36,11 @@ const Articles = () => {
   const filterArticles = (articles: Article[]) => {
     return articles.filter((article) => {
       const query = searchQuery.toLowerCase();
-      return article.title.toLowerCase().includes(query) || article.filename.toLowerCase().includes(query) || article.subtitle.toLowerCase().includes(query);
+      return (
+        article.title.toLowerCase().includes(query) ||
+        article.filename.toLowerCase().includes(query) ||
+        article.subtitle.toLowerCase().includes(query)
+      );
     });
   };
 
@@ -73,8 +77,13 @@ const Articles = () => {
       <ul className="space-y-4">
         {sortArticles(filterArticles(articles)).map((article) => (
           <li key={uuid()} className="p-4 border rounded shadow cursor-pointer" onClick={() => handleArticleClick(article)}>
-            <h2 className="text-2xl font-semibold">{article.title}</h2>
+            <div className="flex justify-between items-center">
+              <h2 className="text-2xl font-semibold">{article.title}</h2>
+              <span className="text-sm text-gray-500">{article.filename}</span>
+            </div>
             <p className="mt-2 text-gray-700">{truncateContent(article.subtitle)}</p>
+            <p className="text-gray-600">著者: {article.author}</p>
+            <p className="text-gray-600">作成日: {article.date.toLocaleDateString()}</p>
           </li>
         ))}
       </ul>

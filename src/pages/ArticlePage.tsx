@@ -36,6 +36,7 @@ const ArticlePage = () => {
         <>
           <title>{article.title} - 修道物理班</title>
           <h1 className="text-3xl font-bold mb-4">{article.title}</h1>
+          <p className="text-gray-600 mb-2">著者: {article.author}</p>
           <div className="flex-grow overflow-y-scroll custom-scrollbar">
             {markdownContent && <RemarkMarkdown rehypePlugins={[remarkGfm]}>{markdownContent}</RemarkMarkdown>}
           </div>
