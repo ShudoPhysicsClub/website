@@ -6,7 +6,6 @@ const Index = () => {
           <h1 id="index-title" className="text-6xl md:text-6xl font-bold leading-tight mb-4">
             修道物理班 / ShudoPhysicsClub
           </h1>
-          {/* <!-- <p id = "index-subtitle" className="text-lg md:text-xl mb-8"> /  / e-sports</p> --> */}
 
           <ul className="index-subtitle text-lg md:text-xl mb-8">
             <li className="inline-block pl-10 pr-10">ドローンサッカー</li>
