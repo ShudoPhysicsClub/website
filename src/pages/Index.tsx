@@ -1,7 +1,7 @@
 const Index = () => {
   return (
     <>
-      <title>修道物理班 - ShudoPhysicsClub</title>
+      <title>修道物理班へようこそ</title>
 
       <section className="bg-gradient-to-tl from-white via-gray-100 to-blue-200 relative w-full h-screen">
         <div className="relative z-10 flex items-center justify-center h-full text-center px-6">
