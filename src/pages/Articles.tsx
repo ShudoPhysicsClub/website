@@ -46,7 +46,7 @@ const Articles = () => {
 
   return (
     <div className="container mx-auto p-4 max-w-5xl">
-      <title>記事 - 修道物理班</title>
+      <title>記事一覧 - 修道物理班</title>
       <div className="flex justify-between items-center mb-4">
         <h1 className="text-3xl font-bold">記事一覧</h1>
         <div className="flex items-center">

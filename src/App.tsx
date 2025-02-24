@@ -13,16 +13,18 @@ function App() {
     <>
       <Header />
 
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/articles" element={<Articles />} />
-          <Route path="/article/:articleId" element={<ArticlePage />} />
-          <Route path="/works" element={<WIP />} />
-          <Route path="/members" element={<WIP />} />
-          <Route path="*" element={<_404 />} />
-        </Routes>
-      </BrowserRouter>
+      <main className='main-contents mb-[10vh]'>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/articles" element={<Articles />} />
+            <Route path="/article/:articleId" element={<ArticlePage />} />
+            <Route path="/works" element={<WIP />} />
+            <Route path="/members" element={<WIP />} />
+            <Route path="*" element={<_404 />} />
+          </Routes>
+        </BrowserRouter>
+      </main>
 
       <Footer />
     </>
