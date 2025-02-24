@@ -1,5 +1,4 @@
 export interface Article {
-  id: string;
   title: string;
   subtitle: string;
   filename: string;
@@ -8,7 +7,6 @@ export interface Article {
 
 export const articles: Article[] = [
   {
-    id: "first",
     title: '最初の記事',
     subtitle: "スタイルのテストとかに使います。",
     filename: 'first',

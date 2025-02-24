@@ -13,7 +13,7 @@ const Articles = () => {
   const navigate = useNavigate();
 
   const handleArticleClick = (article: Article) => {
-    navigate(`/article/${article.id}`);
+    navigate(`/article/${article.filename}`);
   };
 
   const closeModal = () => {

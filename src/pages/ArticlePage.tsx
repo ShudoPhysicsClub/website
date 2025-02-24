@@ -12,7 +12,7 @@ const ArticlePage = () => {
 
   useEffect(() => {
     if (articleId) {
-      const foundArticle = articles.find((a) => a.id === articleId);
+      const foundArticle = articles.find((a) => a.filename === articleId);
       setArticle(foundArticle || null);
     }
   }, [articleId]);
