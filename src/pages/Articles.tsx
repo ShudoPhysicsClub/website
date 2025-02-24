@@ -1,7 +1,6 @@
 import { v4 as uuid } from 'uuid';
 import { useState } from 'react';
 import { articles, Article } from '@/data/articles';
-import '@/styles/scrollbar.css';
 import { useNavigate } from 'react-router-dom';
 
 const Articles = () => {

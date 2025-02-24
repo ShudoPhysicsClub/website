@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import RemarkMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { articles, Article } from '@/data/articles';
-import '@/styles/scrollbar.css';
+import '@/styles/markdown.css';
 
 const ArticlePage = () => {
   const { articleId } = useParams<{ articleId: string }>();
@@ -36,8 +36,8 @@ const ArticlePage = () => {
         <>
           <title>{article.title} - 修道物理班</title>
           <h1 className="text-3xl font-bold mb-4">{article.title}</h1>
-          <p className="text-gray-600 mb-2">著者: {article.author}</p>
-          <div className="flex-grow overflow-y-scroll custom-scrollbar">
+          <p className="text-gray-600 mb-2">著者: {article.author} / 作成日: {article.date.toLocaleDateString()}</p>
+          <div className="markdown flex-grow">
             {markdownContent && <RemarkMarkdown rehypePlugins={[remarkGfm]}>{markdownContent}</RemarkMarkdown>}
           </div>
         </>
