@@ -76,7 +76,7 @@ const Articles = () => {
       </div>
       <ul className="space-y-4">
         {sortArticles(filterArticles(articles)).map((article) => (
-          <li key={uuid()} className="p-4 border rounded shadow cursor-pointer" onClick={() => handleArticleClick(article)}>
+          <li key={uuid()} className="p-4 border rounded shadow cursor-pointer hover:bg-secondary" onClick={() => handleArticleClick(article)}>
             <div className="flex justify-between items-center">
               <h2 className="text-2xl font-semibold">{article.title}</h2>
               <span className="text-sm text-gray-500">{article.filename}</span>
