@@ -18,6 +18,8 @@ const Index = () => {
             </ul>
           </div>
         </div>
+
+        <h1 className="text-center text-6xl md:text-2xl mt-[25vh] leading-tight mb-4">テスト期間が空けたら更新します。班長</h1>
       </section>
     </>
   );
