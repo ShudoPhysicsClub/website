@@ -13,15 +13,19 @@ function App() {
     <>
       <Header />
 
+      <meta content="修道物理班の公式ウェブサイトです。" property="og:description" />
+      <meta content="/icon.svg" property="og:image" />
+      <meta content="#1E90FF" data-react-helmet="true" name="theme-color" />
+
       <main className="main-contents mb-[10vh]">
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/articles" element={<Articles />} />
+            <Route path="/" element={<Index title="修道物理班へようこそ" />} />
+            <Route path="/articles" element={<Articles title="記事一覧" />} />
             <Route path="/article/:articleId" element={<ArticlePage />} />
-            <Route path="/works" element={<WIP />} />
-            <Route path="/members" element={<WIP />} />
-            <Route path="*" element={<_404 />} />
+            <Route path="/works" element={<WIP title="作品一覧 (現在整備中)" />} />
+            <Route path="/members" element={<WIP title="班員 (現在整備中)" />} />
+            <Route path="*" element={<_404 title="お探しのページは見つかりませんでした。" />} />
           </Routes>
         </BrowserRouter>
       </main>

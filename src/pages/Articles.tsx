@@ -2,8 +2,9 @@ import { v4 as uuid } from 'uuid';
 import { useState } from 'react';
 import { articles, Article } from '@/data/articles';
 import { useNavigate } from 'react-router-dom';
+import PageProps from '@/prop';
 
-const Articles = () => {
+const Articles = (prop: PageProps) => {
   const [sortKey, setSortKey] = useState<string>('date');
   const [sortOrder, setSortOrder] = useState<string>('asc');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -45,7 +46,9 @@ const Articles = () => {
 
   return (
     <div className="container mx-auto p-4 max-w-5xl">
-      <title>記事一覧 - 修道物理班</title>
+      <title>{`${prop.title} - 修道物理班`}</title>
+      <meta content={`${prop.title} - 修道物理班`} property="og:title" />
+
       <div className="flex justify-between items-center mb-4">
         <h1 className="text-3xl font-bold">記事一覧</h1>
         <div className="flex items-center">

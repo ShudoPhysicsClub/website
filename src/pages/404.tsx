@@ -1,6 +1,11 @@
-const _404 = () => {
+import PageProps from "@/prop";
+
+const _404 = (prop: PageProps) => {
   return (
     <div className="flex items-center justify-center h-screen bg-gray-100">
+      <title>{`${prop.title} - 修道物理班`}</title>
+      <meta content={`${prop.title} - 修道物理班`} property="og:title" />
+
       <div className="text-center">
         <h1 className="text-6xl font-bold text-gray-800">404</h1>
         <p className="text-2xl text-gray-600 mt-4">Page Not Found</p>

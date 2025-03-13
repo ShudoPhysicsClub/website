@@ -1,7 +1,10 @@
-const Index = () => {
+import PageProps from '@/prop';
+
+const Index = (prop: PageProps) => {
   return (
     <>
-      <title>修道物理班へようこそ</title>
+      <title>{`${prop.title} - 修道物理班`}</title>
+      <meta content={`${prop.title} - 修道物理班`} property="og:title" />
 
       <section className="bg-gradient-to-tl from-white via-gray-100 to-blue-200 relative w-full h-screen">
         <div className="relative z-10 flex items-center justify-center text-center px-6">

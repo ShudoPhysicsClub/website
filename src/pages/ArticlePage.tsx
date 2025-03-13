@@ -34,9 +34,13 @@ const ArticlePage = () => {
     <div className="container mx-auto p-4 max-w-5xl">
       {article ? (
         <>
-          <title>{article.title} - 修道物理班</title>
+          <title>{`${article.title} - 修道物理班`}</title>
+          <meta content={`${article.title} - 修道物理班`} property="og:title" />
+
           <h1 className="text-3xl font-bold mb-4">{article.title}</h1>
-          <p className="text-gray-600 mb-2">著者: {article.author} / 作成日: {article.date.toLocaleDateString()}</p>
+          <p className="text-gray-600 mb-2">
+            著者: {article.author} / 作成日: {article.date.toLocaleDateString()}
+          </p>
           <div className="markdown flex-grow">
             {markdownContent && <RemarkMarkdown rehypePlugins={[remarkGfm]}>{markdownContent}</RemarkMarkdown>}
           </div>
