@@ -24,8 +24,6 @@ const Index = (prop: PageProps) => {
             </ul>
           </div>
         </div>
-
-        <h1 className="text-center text-6xl md:text-2xl mt-[20vh] leading-tight">テスト期間が空けたら更新します。班長</h1>
       </section>
 
       <DescriptionCard title={index.about.title} text={index.about.text} />
