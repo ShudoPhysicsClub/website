@@ -1,4 +1,7 @@
+import DescriptionCard from '@/components/DescriptionCard';
 import PageProps from '@/prop';
+
+import index from '@/data/index';
 
 const Index = (prop: PageProps) => {
   return (
@@ -9,7 +12,7 @@ const Index = (prop: PageProps) => {
       <section className="bg-gradient-to-tl from-white via-gray-100 to-blue-200 relative w-full h-screen">
         <div className="relative z-10 flex items-center justify-center text-center px-6">
           <div>
-            <h1 id="index-title" className="text-6xl md:text-6xl mt-[25vh] font-bold leading-tight mb-4">
+            <h1 id="index-title" className="text-6xl md:text-6xl mt-[15vh] font-bold leading-tight mb-4">
               修道物理班 / ShudoPhysicsClub
             </h1>
             {/* <!-- <p id = "index-subtitle" className="text-lg md:text-xl mb-8"> /  / e-sports</p> --> */}
@@ -22,8 +25,11 @@ const Index = (prop: PageProps) => {
           </div>
         </div>
 
-        <h1 className="text-center text-6xl md:text-2xl mt-[25vh] leading-tight mb-4">テスト期間が空けたら更新します。班長</h1>
+        <h1 className="text-center text-6xl md:text-2xl mt-[20vh] leading-tight">テスト期間が空けたら更新します。班長</h1>
       </section>
+
+      <DescriptionCard title={index.about.title} text={index.about.text} />
+      <DescriptionCard title={index.for_you.title} text={index.for_you.text} />
     </>
   );
 };

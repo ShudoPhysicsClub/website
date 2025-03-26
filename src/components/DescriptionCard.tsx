@@ -1,0 +1,16 @@
+interface DescriptionCardProps {
+  title: string;
+  text: string;
+}
+
+const DescriptionCard = (prop: DescriptionCardProps) => {
+  return (
+    <div className="mt-10 relative z-10 items-center px-100">
+      <h2 className="text-left text-6xl md:text-2xl leading-tight mb-4 font-bold">{prop.title}</h2>
+
+      <p className="text-lg">{prop.text}</p>
+    </div>
+  );
+};
+
+export default DescriptionCard;
