@@ -164,3 +164,13 @@ table td {
 table thead {
   border-bottom: 2px solid #dfe2e5;
 }
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+footer {
+  margin-top: auto;
+}
