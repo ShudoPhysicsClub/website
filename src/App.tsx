@@ -17,7 +17,7 @@ function App() {
       <meta content="/icon.svg" property="og:image" />
       <meta content="#1E90FF" data-react-helmet="true" name="theme-color" />
 
-      <main className="main-contents mb-[10vh]">
+      <main className="main-contents">
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index title="修道物理班へようこそ" />} />
