@@ -2,6 +2,7 @@ import DescriptionCard from '@/components/DescriptionCard';
 import PageProps from '@/prop';
 
 import index from '@/data/index';
+import ActivityTimeTable from '@/components/ActivityTimeTable';
 
 const Index = (prop: PageProps) => {
   return (
@@ -28,6 +29,9 @@ const Index = (prop: PageProps) => {
 
       <DescriptionCard title={index.about.title} text={index.about.text} />
       <DescriptionCard title={index.for_you.title} text={index.for_you.text} />
+      <DescriptionCard title={index.schedule.title} text="" />
+
+      <ActivityTimeTable />
     </>
   );
 };
