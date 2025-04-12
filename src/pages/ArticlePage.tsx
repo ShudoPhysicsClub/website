@@ -2,6 +2,11 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import RemarkMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import remarkBreaks from 'remark-breaks';
+import remarkHtml from 'remark-html';
+import remarkRehype from 'remark-rehype';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 import { articles, Article } from '@/data/articles';
 import '@/styles/markdown.css';
 
@@ -42,7 +47,11 @@ const ArticlePage = () => {
             著者: {article.author} / 作成日: {article.date.toLocaleDateString()}
           </p>
           <div className="markdown flex-grow">
-            {markdownContent && <RemarkMarkdown rehypePlugins={[remarkGfm]}>{markdownContent}</RemarkMarkdown>}
+            {markdownContent && (
+              <RemarkMarkdown remarkPlugins={[remarkBreaks, remarkGfm, remarkHtml, remarkRehype, remarkMath]} rehypePlugins={[rehypeKatex]}>
+                {markdownContent}
+              </RemarkMarkdown>
+            )}
           </div>
         </>
       ) : (
