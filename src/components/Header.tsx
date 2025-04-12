@@ -7,7 +7,7 @@ const Header = () => {
     <header className="text-black p-4 shadow-md sticky top-0 left-0 z-30 bg-white">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         {/* <h1 className="select-none font-bold text-xl"></h1> */}
-        <img src="/logo.svg" height="200px" width="200px" alt="" />
+        <img src="/logo.svg" height="170px" width="170px" alt="" />
         <nav>
           <ul className="flex space-x-8 pt-[5px]">
             {header.map((item) => (
