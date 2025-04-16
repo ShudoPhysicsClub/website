@@ -1,6 +1,6 @@
 const ActivityTimeTable = () => {
   return (
-    <div className="px-100">
+    <div className="px-[10%]">
       <table className="">
         <thead>
           <tr>
