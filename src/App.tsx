@@ -17,9 +17,13 @@ function App() {
     <>
       {isSmartphone ? <HeaderSP /> : <Header />}
 
-      <meta content="修道物理班の公式ウェブサイトです。" property="og:description" />
-      <meta content="/icon.svg" property="og:image" />
-      <meta content="#1E90FF" data-react-helmet="true" name="theme-color" />
+      <meta name="og:description" content="修道物理班公式ホームページ" />
+      <meta property="og:image" content="/icon.svg" />
+      <meta name="theme-color" content="#1E90FF" />
+
+      <meta name="twitter:card" content="summary" />
+      <meta name="twitter:site" content="shudo_buturi" />
+      <meta name="twitter:description" content="修道物理班公式ホームページ" />
 
       <main className="main-contents">
         <BrowserRouter>

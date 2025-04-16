@@ -5,10 +5,13 @@ import index from '@/data/index';
 import ActivityTimeTable from '@/components/ActivityTimeTable';
 
 const Index = (prop: PageProps) => {
+  const title = `${prop.title} - 修道物理班`;
+
   return (
     <>
-      <title>{`${prop.title} - 修道物理班`}</title>
-      <meta content={`${prop.title} - 修道物理班`} property="og:title" />
+      <title>{title}</title>
+      <meta property="og:title" content={title} />
+      <meta name="twitter:title" content={title} />
 
       <section className="bg-gradient-to-tl from-white via-gray-100 to-blue-200 relative w-full h-screen">
         <div className="relative z-10 flex items-center justify-center text-center px-6">

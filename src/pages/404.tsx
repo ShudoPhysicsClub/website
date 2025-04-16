@@ -1,10 +1,13 @@
-import PageProps from "@/prop";
+import PageProps from '@/prop';
 
 const _404 = (prop: PageProps) => {
+  const title = `${prop.title} - 修道物理班`;
+
   return (
     <div className="flex items-center justify-center h-screen bg-gray-100">
-      <title>{`${prop.title} - 修道物理班`}</title>
-      <meta content={`${prop.title} - 修道物理班`} property="og:title" />
+      <title>{title}</title>
+      <meta property="og:title" content={title} />
+      <meta name="twitter:title" content={title} />
 
       <div className="text-center">
         <h1 className="text-6xl font-bold text-gray-800">404</h1>

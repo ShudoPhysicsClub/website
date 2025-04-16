@@ -6,6 +6,8 @@ import PageProps from '@/prop';
 import { mediaQuery, UseMediaQuery } from '@/hooks/UseMediaQuery';
 
 const Articles = (prop: PageProps) => {
+  const title = `${prop.title} - 修道物理班`;
+
   const isSmartphone = UseMediaQuery(mediaQuery.smartphone);
 
   const [sortKey, setSortKey] = useState<string>('date');
@@ -76,8 +78,9 @@ const Articles = (prop: PageProps) => {
 
   return (
     <div className="container mx-auto p-4 max-w-5xl">
-      <title>{`${prop.title} - 修道物理班`}</title>
-      <meta content={`${prop.title} - 修道物理班`} property="og:title" />
+      <title>{title}</title>
+      <meta property="og:title" content={title} />
+      <meta name="twitter:title" content={title} />
 
       {isSmartphone ? (
         <>

@@ -40,7 +40,8 @@ const ArticlePage = () => {
       {article ? (
         <>
           <title>{`${article.title} - 修道物理班`}</title>
-          <meta content={`${article.title} - 修道物理班`} property="og:title" />
+          <meta property="og:title" content={`${article.title} - 修道物理班`} />
+          <meta name="twitter:title" content={`${article.title} - 修道物理班`} />
 
           <h1 className="text-3xl font-bold mb-4">{article.title}</h1>
           <p className="text-gray-600 mb-2">
