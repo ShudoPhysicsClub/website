@@ -3,13 +3,8 @@ import PageProps from '@/prop';
 
 import index from '@/data/index';
 import ActivityTimeTable from '@/components/ActivityTimeTable';
-import { mediaQuery, UseMediaQuery } from '@/hooks/UseMediaQuery';
 
 const Index = (prop: PageProps) => {
-  const isSmartphone = UseMediaQuery(mediaQuery.smartphone);
-
-  const titleText = isSmartphone ? 'text-5xl md:text-5xl' : 'text-5xl md:text-5xl';
-
   return (
     <>
       <title>{`${prop.title} - 修道物理班`}</title>
@@ -18,7 +13,7 @@ const Index = (prop: PageProps) => {
       <section className="bg-gradient-to-tl from-white via-gray-100 to-blue-200 relative w-full h-screen">
         <div className="relative z-10 flex items-center justify-center text-center px-6">
           <div>
-            <h1 id="index-title" className={'mt-[15vh] font-bold leading-tight ' + titleText}>
+            <h1 id="index-title" className={'mt-[15vh] font-bold leading-tight text-5xl'}>
               修道物理班
             </h1>
             <h1 id="index-title" className={'font-bold leading-tight mb-4 text-3xl md:text-3xl'}>

@@ -7,11 +7,15 @@ import Articles from './pages/Articles';
 import ArticlePage from './pages/ArticlePage';
 import WIP from './pages/WIP';
 import _404 from './pages/404';
+import { mediaQuery, UseMediaQuery } from './hooks/UseMediaQuery';
+import HeaderSP from './components/HeaderSP';
 
 function App() {
+  const isSmartphone = UseMediaQuery(mediaQuery.smartphone);
+
   return (
     <>
-      <Header />
+      {isSmartphone ? <HeaderSP /> : <Header />}
 
       <meta content="修道物理班の公式ウェブサイトです。" property="og:description" />
       <meta content="/icon.svg" property="og:image" />
