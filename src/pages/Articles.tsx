@@ -3,8 +3,11 @@ import { useState } from 'react';
 import { articles, Article } from '@/data/articles';
 import { useNavigate } from 'react-router-dom';
 import PageProps from '@/prop';
+import { mediaQuery, UseMediaQuery } from '@/hooks/UseMediaQuery';
 
 const Articles = (prop: PageProps) => {
+  const isSmartphone = UseMediaQuery(mediaQuery.smartphone);
+
   const [sortKey, setSortKey] = useState<string>('date');
   const [sortOrder, setSortOrder] = useState<string>('asc');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -44,38 +47,49 @@ const Articles = (prop: PageProps) => {
     });
   };
 
+  const searchBox = (
+    <div className="flex items-center">
+      <input
+        type="text"
+        placeholder="検索..."
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+        className="border p-2 rounded mr-2"
+      />
+      <select
+        value={`${sortKey}-${sortOrder}`}
+        onChange={(e) => {
+          const [key, order] = e.target.value.split('-');
+          setSortKey(key);
+          setSortOrder(order);
+        }}
+        className="border p-2 rounded">
+        <option value="date-asc">作成日 昇順</option>
+        <option value="date-desc">作成日 降順</option>
+        <option value="title-asc">タイトル 昇順</option>
+        <option value="title-desc">タイトル 降順</option>
+        <option value="filename-asc">ファイル名 昇順</option>
+        <option value="filename-desc">ファイル名 降順</option>
+      </select>
+    </div>
+  );
+
   return (
     <div className="container mx-auto p-4 max-w-5xl">
       <title>{`${prop.title} - 修道物理班`}</title>
       <meta content={`${prop.title} - 修道物理班`} property="og:title" />
 
-      <div className="flex justify-between items-center mb-4">
-        <h1 className="text-3xl font-bold">記事一覧</h1>
-        <div className="flex items-center">
-          <input
-            type="text"
-            placeholder="検索..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="border p-2 rounded mr-2"
-          />
-          <select
-            value={`${sortKey}-${sortOrder}`}
-            onChange={(e) => {
-              const [key, order] = e.target.value.split('-');
-              setSortKey(key);
-              setSortOrder(order);
-            }}
-            className="border p-2 rounded">
-            <option value="date-asc">作成日 昇順</option>
-            <option value="date-desc">作成日 降順</option>
-            <option value="title-asc">タイトル 昇順</option>
-            <option value="title-desc">タイトル 降順</option>
-            <option value="filename-asc">ファイル名 昇順</option>
-            <option value="filename-desc">ファイル名 降順</option>
-          </select>
+      {isSmartphone ? (
+        <>
+          <h1 className="text-3xl font-bold">記事一覧</h1>
+          <div className="flex justify-between items-center mb-4">{searchBox}</div>
+        </>
+      ) : (
+        <div className="flex justify-between items-center mb-4">
+          <h1 className="text-3xl font-bold">記事一覧</h1>
+          {searchBox}
         </div>
-      </div>
+      )}
       <ul className="space-y-4">
         {sortArticles(filterArticles(articles)).map((article) => (
           <li key={uuid()} className="p-4 border rounded shadow cursor-pointer hover:bg-secondary" onClick={() => handleArticleClick(article)}>
