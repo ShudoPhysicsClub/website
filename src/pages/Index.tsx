@@ -20,7 +20,7 @@ const Index = (prop: PageProps) => {
               修道物理班
             </h1>
             <h1 id="index-title" className={'font-bold leading-tight mb-4 text-3xl md:text-3xl'}>
-              Shudo Physics Cub
+              Shudo Physics Club
             </h1>
 
             {/* <!-- <p id = "index-subtitle" className="text-lg md:text-xl mb-8"> /  / e-sports</p> --> */}
