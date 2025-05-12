@@ -20,5 +20,19 @@ export const articles: Article[] = [
     filename: '2025nyumon',
     date: new Date('2025-04-12'),
     author: '砂田翔太'
+  },
+  {
+    title: '入班デモンストレーションに「BUTSURY DAYS」を展示しました。',
+    subtitle: '',
+    filename: 'butsury-days',
+    date: new Date('2025-04-26'),
+    author: '砂田翔太'
+  },
+  {
+    title: "簡単なmarkdown記述法を紹介します。",
+    subtitle: "",
+    filename: "md-write",
+    date: new Date("2025-05-11"),
+    author: "玉田賢史朗"
   }
 ];
