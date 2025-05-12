@@ -4,11 +4,12 @@ import PageProps from '@/prop';
 import index from '@/data/index';
 import ActivityTimeTable from '@/components/ActivityTimeTable';
 import { mediaQuery, UseMediaQuery } from '@/hooks/UseMediaQuery';
+import { isSmartPhone } from '@/userAgent';
 
 const Index = (prop: PageProps) => {
   const title = `${prop.title} - 修道物理班`;
 
-  const isSmartphone = UseMediaQuery(mediaQuery.smartphone);
+  const isSmartphone = isSmartPhone() || UseMediaQuery(mediaQuery.smartphone);
 
   return (
     <>

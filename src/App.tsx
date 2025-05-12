@@ -9,9 +9,10 @@ import WIP from './pages/WIP';
 import _404 from './pages/404';
 import { mediaQuery, UseMediaQuery } from './hooks/UseMediaQuery';
 import HeaderSP from './components/HeaderSP';
+import { isSmartPhone } from './userAgent';
 
 function App() {
-  const isSmartphone = UseMediaQuery(mediaQuery.smartphone);
+  const isSmartphone = isSmartPhone() || UseMediaQuery(mediaQuery.smartphone);
 
   return (
     <>

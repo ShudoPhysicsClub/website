@@ -4,11 +4,12 @@ import { articles, Article } from '@/data/articles';
 import { useNavigate } from 'react-router-dom';
 import PageProps from '@/prop';
 import { mediaQuery, UseMediaQuery } from '@/hooks/UseMediaQuery';
+import { isSmartPhone } from '@/userAgent';
 
 const Articles = (prop: PageProps) => {
   const title = `${prop.title} - 修道物理班`;
 
-  const isSmartphone = UseMediaQuery(mediaQuery.smartphone);
+  const isSmartphone = isSmartPhone() || UseMediaQuery(mediaQuery.smartphone);
 
   const [sortKey, setSortKey] = useState<string>('date');
   const [sortOrder, setSortOrder] = useState<string>('desc');
