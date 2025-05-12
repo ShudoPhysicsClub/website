@@ -18,14 +18,14 @@ const Index = (prop: PageProps) => {
       <meta name="twitter:title" content={title} />
 
       <section className="relative w-full h-screen">
-        <img className="w-[100%] h-[100%] object-cover" src="/images/home/home1.png" alt="" />
+        <img className="w-[100%] h-[100%] object-cover select-none" src="/images/home/home1.png" alt="" />
         <div className="absolute bottom-[5em] right-[2em]">
           {isSmartphone ? (
             <>
-              <div className="text-gray-100 font-bold text-[3em] text-right leading-[1]">{'修道物理班'}</div>
-              <div className="text-gray-100 font-bold text-[7em] text-right leading-[1]">{'Shudo'}</div>
-              <div className="text-gray-100 font-bold text-[7em] text-right leading-[1]">{'Physics'}</div>
-              <div className="text-gray-100 font-bold text-[7em] text-right leading-[1]">{'Club'}</div>
+              <div className="text-gray-100 font-bold text-[5dvh] text-right leading-[1]">{'修道物理班'}</div>
+              <div className="text-gray-100 font-bold text-[10dvh] text-right leading-[1]">{'Shudo'}</div>
+              <div className="text-gray-100 font-bold text-[10dvh] text-right leading-[1]">{'Physics'}</div>
+              <div className="text-gray-100 font-bold text-[10dvh] text-right leading-[1]">{'Club'}</div>
             </>
           ) : (
             <>
