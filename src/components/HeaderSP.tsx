@@ -15,7 +15,7 @@ const HeaderSP = () => {
   };
 
   return (
-    <header className="text-black p-4 shadow-md sticky top-0 left-0 z-30 bg-white">
+    <header className="w-full text-black p-4 shadow-md fixed top-0 left-0 z-30 bg-transparent backdrop-blur-md">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         <img className="cursor-pointer" src="/logo.svg" height="170px" width="170px" alt="" onClick={() => navigate('/')} />
         <BsList size={30} onClick={switchMenuState} />
