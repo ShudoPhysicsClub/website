@@ -16,7 +16,7 @@ const Header = () => {
             {items.map((item) => (
               <a key={uuidv4()} className="inline-flex tab text-lg hover:text-gray-500 transition" rel="noopener noreferrer" href={item.link}>
                 <div className="mr-1 flex items-center">{item.icon}</div>
-                <div className='ml-[7px] flex flex-col'>
+                <div className="ml-[7px] flex flex-col">
                   <p className="text-[2.2dvh]">{item.jp}</p>
                   <p className="text-[1.5dvh]">{item.name}</p>
                 </div>

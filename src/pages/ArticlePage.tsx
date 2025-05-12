@@ -36,7 +36,7 @@ const ArticlePage = () => {
   };
 
   return (
-    <div className="container mx-auto p-4 max-w-5xl">
+    <div className="container mx-auto p-4 max-w-5xl mt-[10dvh]">
       {article ? (
         <>
           <title>{`${article.title} - 修道物理班`}</title>
