@@ -3,9 +3,12 @@ import PageProps from '@/prop';
 
 import index from '@/data/index';
 import ActivityTimeTable from '@/components/ActivityTimeTable';
+import { mediaQuery, UseMediaQuery } from '@/hooks/UseMediaQuery';
 
 const Index = (prop: PageProps) => {
   const title = `${prop.title} - 修道物理班`;
+
+  const isSmartphone = UseMediaQuery(mediaQuery.smartphone);
 
   return (
     <>
@@ -13,24 +16,25 @@ const Index = (prop: PageProps) => {
       <meta property="og:title" content={title} />
       <meta name="twitter:title" content={title} />
 
-      <section className="bg-gradient-to-tl from-white via-gray-100 to-blue-200 relative w-full h-screen">
-        <div className="relative z-10 flex items-center justify-center text-center px-6">
-          <div>
-            <h1 id="index-title" className={'mt-[15vh] font-bold leading-tight text-5xl'}>
-              修道物理班
-            </h1>
-            <h1 id="index-title" className={'font-bold leading-tight mb-4 text-3xl md:text-3xl'}>
-              Shudo Physics Club
-            </h1>
-
-            {/* <!-- <p id = "index-subtitle" className="text-lg md:text-xl mb-8"> /  / e-sports</p> --> */}
-
-            <ul className="index-subtitle text-lg md:text-xl mb-8">
-              <li className={'inline-block px-[10px]'}>ドローンサッカー</li>
-              <li className={'inline-block px-[10px]'}>プログラミング</li>
-              <li className={'inline-block px-[10px]'}>e-sports</li>
-            </ul>
-          </div>
+      <section className="relative w-full h-screen">
+        <img className="w-[100%] h-[100%] object-cover" src="/images/home/home1.png" alt="" />
+        <div className="absolute bottom-[5em] right-[2em]">
+          {isSmartphone ? (
+            <>
+              <div className="text-gray-100 font-bold text-[3em] text-right leading-[1]">{'修道物理班'}</div>
+              <div className="text-gray-100 font-bold text-[7em] text-right leading-[1]">{'Shudo'}</div>
+              <div className="text-gray-100 font-bold text-[7em] text-right leading-[1]">{'Physics'}</div>
+              <div className="text-gray-100 font-bold text-[7em] text-right leading-[1]">{'Club'}</div>
+            </>
+          ) : (
+            <>
+              <div className="flex flex-row justify-end items-end">
+                <div className="text-gray-100 font-bold text-[3em] text-right leading-[1] mr-[.5em] mb-[.2em]">{'修道物理班'}</div>
+                <div className="text-gray-100 font-bold text-[7em] text-right leading-[1]">{'Shudo'}</div>
+              </div>
+              <div className="text-gray-100 font-bold text-[7em] text-right leading-[1]">{'Physics Club'}</div>
+            </>
+          )}
         </div>
       </section>
 
