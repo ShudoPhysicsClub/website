@@ -15,8 +15,6 @@ function App() {
 
   return (
     <>
-      {isSmartphone ? <HeaderSP /> : <Header />}
-
       <meta name="og:description" content="修道物理班公式ホームページ" />
       <meta property="og:image" content="/icon.svg" />
       <meta name="theme-color" content="#1E90FF" />
@@ -27,6 +25,7 @@ function App() {
 
       <main className="main-contents">
         <BrowserRouter>
+          {isSmartphone ? <HeaderSP /> : <Header />}
           <Routes>
             <Route path="/" element={<Index title="修道物理班へようこそ" />} />
             <Route path="/articles" element={<Articles title="記事一覧" />} />

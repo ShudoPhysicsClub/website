@@ -1,12 +1,15 @@
 import { v4 as uuidv4 } from 'uuid';
 import { motion } from 'motion/react';
 import { icons, items } from '@/data/header';
+import { useNavigate } from 'react-router-dom';
 
 const Header = () => {
+  const navigate = useNavigate();
+
   return (
     <header className="w-full text-black p-4 shadow-md sticky top-0 left-0 z-30 bg-white">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
-        <img src="/logo.svg" height="170px" width="170px" alt="" />
+        <img className='cursor-pointer' src="/logo.svg" height="170px" width="170px" alt="" onClick={() => navigate('/')} />
         <nav>
           <ul className="flex space-x-8 pt-[5px]">
             {items.map((item) => (
