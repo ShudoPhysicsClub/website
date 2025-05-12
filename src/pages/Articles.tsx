@@ -11,7 +11,7 @@ const Articles = (prop: PageProps) => {
   const isSmartphone = UseMediaQuery(mediaQuery.smartphone);
 
   const [sortKey, setSortKey] = useState<string>('date');
-  const [sortOrder, setSortOrder] = useState<string>('asc');
+  const [sortOrder, setSortOrder] = useState<string>('desc');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const navigate = useNavigate();
 
