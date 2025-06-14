@@ -85,12 +85,12 @@ const Articles = (prop: PageProps) => {
           setSortOrder(order);
         }}
         className="border p-2 rounded">
-        <option value="date-asc">作成日 昇順</option>
-        <option value="date-desc">作成日 降順</option>
-        <option value="title-asc">タイトル 昇順</option>
-        <option value="title-desc">タイトル 降順</option>
-        <option value="filename-asc">ファイル名 昇順</option>
-        <option value="filename-desc">ファイル名 降順</option>
+        <option value="date-asc">{'作成日 昇順'}</option>
+        <option value="date-desc">{'作成日 降順'}</option>
+        <option value="title-asc">{'タイトル 昇順'}</option>
+        <option value="title-desc">{'タイトル 降順'}</option>
+        <option value="filename-asc">{'ファイル名 昇順'}</option>
+        <option value="filename-desc">{'ファイル名 降順'}</option>
       </select>
     </div>
   );
@@ -103,12 +103,12 @@ const Articles = (prop: PageProps) => {
 
       {isSmartphone ? (
         <>
-          <h1 className="text-3xl font-bold">記事一覧</h1>
+          <h1 className="text-3xl font-bold">{'記事一覧'}</h1>
           <div className="flex justify-between items-center mb-4">{searchBox}</div>
         </>
       ) : (
         <div className="flex justify-between items-center mb-4">
-          <h1 className="text-3xl font-bold">記事一覧</h1>
+          <h1 className="text-3xl font-bold">{'記事一覧'}</h1>
           {searchBox}
         </div>
       )}
@@ -126,8 +126,8 @@ const Articles = (prop: PageProps) => {
               <span className="text-sm text-gray-500">{article.filename}</span>
             </div>
             <p className="mt-2 text-gray-700">{truncateContent(article.subtitle)}</p>
-            <p className="text-gray-600">著者: {article.author}</p>
-            <p className="text-gray-600">作成日: {new Date(Date.parse(article.date)).toLocaleDateString()}</p>
+            <p className="text-gray-600">{`著者: ${article.author}`}</p>
+            <p className="text-gray-600">{`作成日: ${new Date(Date.parse(article.date)).toLocaleDateString()}`}</p>
           </li>
         ))}
       </ul>

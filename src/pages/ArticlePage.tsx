@@ -50,9 +50,7 @@ const ArticlePage = () => {
           <meta name="twitter:title" content={`${article.title} - 修道物理班`} />
 
           <h1 className="text-3xl font-bold mb-4">{article.title}</h1>
-          <p className="text-gray-600 mb-2">
-            著者: {article.author} / 作成日: {new Date(Date.parse(article.date)).toLocaleDateString()}
-          </p>
+          <p className="text-gray-600 mb-2">{`著者: ${article.author} / 作成日: ${new Date(Date.parse(article.date)).toLocaleDateString()}`}</p>
           <div className="markdown flex-grow">
             {markdownContent && (
               <RemarkMarkdown remarkPlugins={[remarkBreaks, remarkGfm, remarkHtml, remarkRehype, remarkMath]} rehypePlugins={[rehypeKatex]}>
@@ -62,7 +60,7 @@ const ArticlePage = () => {
           </div>
         </>
       ) : (
-        <p>記事が見つかりませんでした。</p>
+        <p>{'記事が見つかりませんでした。'}</p>
       )}
     </div>
   );
