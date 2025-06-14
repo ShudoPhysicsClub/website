@@ -9,11 +9,7 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 100000000
   },
-  plugins: [
-    react(),
-    tailwindcss(),
-    tsconfigPaths()
-  ],
+  plugins: [react(), tailwindcss(), tsconfigPaths()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src')

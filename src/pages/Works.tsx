@@ -43,11 +43,7 @@ const Works = (prop: PageProps) => {
   const filterWorks = (works: Work[]) => {
     return works.filter((work) => {
       const query = searchQuery.toLowerCase();
-      return (
-        work.title.toLowerCase().includes(query) ||
-        work.filename.toLowerCase().includes(query) ||
-        work.subtitle.toLowerCase().includes(query)
-      );
+      return work.title.toLowerCase().includes(query) || work.filename.toLowerCase().includes(query) || work.subtitle.toLowerCase().includes(query);
     });
   };
 
