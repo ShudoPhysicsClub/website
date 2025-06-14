@@ -7,6 +7,7 @@ import remarkHtml from 'remark-html';
 import remarkRehype from 'remark-rehype';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import rehypeRaw from "rehype-raw";
 import '@/styles/markdown.css';
 import Work from '@/data/works';
 
@@ -53,7 +54,7 @@ const WorkPage = () => {
           <p className="text-gray-600 mb-2">{`作者: ${work.author} / 作成日: ${new Date(Date.parse(work.date)).toLocaleDateString()}`}</p>
           <div className="markdown flex-grow">
             {markdownContent && (
-              <RemarkMarkdown remarkPlugins={[remarkBreaks, remarkGfm, remarkHtml, remarkRehype, remarkMath]} rehypePlugins={[rehypeKatex]}>
+              <RemarkMarkdown remarkPlugins={[remarkBreaks, remarkGfm, remarkHtml, remarkRehype, remarkMath]} rehypePlugins={[rehypeKatex, rehypeRaw]}>
                 {markdownContent}
               </RemarkMarkdown>
             )}
