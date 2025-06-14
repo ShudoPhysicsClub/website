@@ -1,6 +1,6 @@
 import { v4 as uuid } from 'uuid';
-import { useState } from 'react';
-import { articles, Article } from '@/data/articles';
+import { useEffect, useState } from 'react';
+import Article from '@/data/articles';
 import { useNavigate } from 'react-router-dom';
 import PageProps from '@/prop';
 import { mediaQuery, UseMediaQuery } from '@/hooks/UseMediaQuery';
@@ -14,6 +14,7 @@ const Articles = (prop: PageProps) => {
   const [sortKey, setSortKey] = useState<string>('date');
   const [sortOrder, setSortOrder] = useState<string>('desc');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [allArticles, setAllArticles] = useState<Article[]>([]);
   const navigate = useNavigate();
 
   const handleArticleClick = (article: Article) => {
@@ -48,6 +49,23 @@ const Articles = (prop: PageProps) => {
         article.subtitle.toLowerCase().includes(query)
       );
     });
+  };
+
+  useEffect(() => {
+    readArticles();
+  }, []);
+
+  const readArticles = async () => {
+    try {
+      const filename = `/articles.json`;
+      const res = await fetch(filename);
+      const text = await res.text();
+      const data = JSON.parse(text) as Article[];
+      setAllArticles(data);
+    } catch {
+      console.log('【Devモード】');
+      console.log('開発環境なので記事は表示されません。');
+    }
   };
 
   const searchBox = (
@@ -95,15 +113,21 @@ const Articles = (prop: PageProps) => {
         </div>
       )}
       <ul className="space-y-4">
-        {sortArticles(filterArticles(articles)).map((article) => (
-          <li key={uuid()} className="p-4 border rounded shadow cursor-pointer hover:bg-secondary" onClick={() => handleArticleClick(article)}>
+        {sortArticles(filterArticles(allArticles)).map((article) => (
+          <li
+            key={uuid()}
+            className="p-4 border rounded shadow cursor-pointer hover:bg-secondary"
+            onClick={() => {
+              console.log('hi');
+              handleArticleClick(article);
+            }}>
             <div className="flex justify-between items-center">
               <h2 className="text-2xl font-semibold">{article.title}</h2>
               <span className="text-sm text-gray-500">{article.filename}</span>
             </div>
             <p className="mt-2 text-gray-700">{truncateContent(article.subtitle)}</p>
             <p className="text-gray-600">著者: {article.author}</p>
-            <p className="text-gray-600">作成日: {article.date.toLocaleDateString()}</p>
+            <p className="text-gray-600">作成日: {new Date(Date.parse(article.date)).toLocaleDateString()}</p>
           </li>
         ))}
       </ul>

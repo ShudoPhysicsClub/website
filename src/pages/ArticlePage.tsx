@@ -7,7 +7,7 @@ import remarkHtml from 'remark-html';
 import remarkRehype from 'remark-rehype';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
-import { articles, Article } from '@/data/articles';
+import Article from '@/data/articles';
 import '@/styles/markdown.css';
 
 const ArticlePage = () => {
@@ -16,20 +16,26 @@ const ArticlePage = () => {
   const [markdownContent, setMarkdownContent] = useState<string | null>(null);
 
   useEffect(() => {
-    if (articleId) {
-      const foundArticle = articles.find((a) => a.filename === articleId);
-      setArticle(foundArticle || null);
-    }
-  }, [articleId]);
+    readArticles();
+  }, []);
 
-  useEffect(() => {
-    if (article) {
-      readMarkdown(article);
+  const readArticles = async () => {
+    const filename = `/articles.json`;
+    const res = await fetch(filename);
+    const text = await res.text();
+    const json = JSON.parse(text) as Article[];
+
+    if (articleId) {
+      const foundArticle = json.find((a) => a.filename === articleId);
+      setArticle(foundArticle || null);
+      if (foundArticle) {
+        readMarkdown(foundArticle);
+      }
     }
-  }, [article]);
+  };
 
   const readMarkdown = async (article: Article) => {
-    const filename = '/articles/' + article?.filename + '.md';
+    const filename = `/articles/${article.filename}.md`;
     const res = await fetch(filename);
     const text = await res.text();
     setMarkdownContent(text);
@@ -45,7 +51,7 @@ const ArticlePage = () => {
 
           <h1 className="text-3xl font-bold mb-4">{article.title}</h1>
           <p className="text-gray-600 mb-2">
-            著者: {article.author} / 作成日: {article.date.toLocaleDateString()}
+            著者: {article.author} / 作成日: {new Date(Date.parse(article.date)).toLocaleDateString()}
           </p>
           <div className="markdown flex-grow">
             {markdownContent && (
