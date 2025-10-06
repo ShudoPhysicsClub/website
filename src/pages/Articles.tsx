@@ -1,14 +1,13 @@
-import { v4 as uuid } from 'uuid';
 import { useEffect, useState } from 'react';
-import Article from '@/data/articles';
 import { useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet';
+import Article from '@/data/articles';
 import PageProps from '@/prop';
 import { mediaQuery, UseMediaQuery } from '@/hooks/UseMediaQuery';
 import { isSmartPhone } from '@/userAgent';
 
 const Articles = (prop: PageProps) => {
   const title = `${prop.title} - 修道物理班`;
-
   const isSmartphone = isSmartPhone() || UseMediaQuery(mediaQuery.smartphone);
 
   const [sortKey, setSortKey] = useState<string>('date');
@@ -21,9 +20,8 @@ const Articles = (prop: PageProps) => {
     navigate(`/article/${article.filename}`);
   };
 
-  const truncateContent = (content: string) => {
-    return content.length > 50 ? content.substring(0, 50) + '...' : content;
-  };
+  const truncateContent = (content: string) =>
+    content.length > 50 ? content.substring(0, 50) + '...' : content;
 
   const sortArticles = (articles: Article[]) => {
     const sortedArticles = [...articles];
@@ -40,8 +38,8 @@ const Articles = (prop: PageProps) => {
     });
   };
 
-  const filterArticles = (articles: Article[]) => {
-    return articles.filter((article) => {
+  const filterArticles = (articles: Article[]) =>
+    articles.filter((article) => {
       const query = searchQuery.toLowerCase();
       return (
         article.title.toLowerCase().includes(query) ||
@@ -49,24 +47,20 @@ const Articles = (prop: PageProps) => {
         article.subtitle.toLowerCase().includes(query)
       );
     });
-  };
 
   useEffect(() => {
-    readArticles();
+    const fetchArticles = async () => {
+      try {
+        const res = await fetch('/articles.json');
+        const data = (await res.json()) as Article[];
+        setAllArticles(data);
+      } catch {
+        console.log('【Devモード】');
+        console.log('開発環境なので記事は表示されません。');
+      }
+    };
+    fetchArticles();
   }, []);
-
-  const readArticles = async () => {
-    try {
-      const filename = `/articles.json`;
-      const res = await fetch(filename);
-      const text = await res.text();
-      const data = JSON.parse(text) as Article[];
-      setAllArticles(data);
-    } catch {
-      console.log('【Devモード】');
-      console.log('開発環境なので記事は表示されません。');
-    }
-  };
 
   const searchBox = (
     <div className="flex items-center">
@@ -84,7 +78,8 @@ const Articles = (prop: PageProps) => {
           setSortKey(key);
           setSortOrder(order);
         }}
-        className="border p-2 rounded">
+        className="border p-2 rounded"
+      >
         <option value="date-asc">{'作成日 昇順'}</option>
         <option value="date-desc">{'作成日 降順'}</option>
         <option value="title-asc">{'タイトル 昇順'}</option>
@@ -97,10 +92,11 @@ const Articles = (prop: PageProps) => {
 
   return (
     <div className="container mx-auto p-4 max-w-5xl mt-[10dvh]">
-      <title>{title}</title>
-      <meta property="og:title" content={title} />
-      <meta name="twitter:title" content={title} />
-
+      <Helmet>
+        <title>{title}</title>
+        <meta property="og:title" content={title} />
+        <meta name="twitter:title" content={title} />
+      </Helmet>
       {isSmartphone ? (
         <>
           <h1 className="text-3xl font-bold">{'記事一覧'}</h1>
@@ -115,12 +111,10 @@ const Articles = (prop: PageProps) => {
       <ul className="space-y-4">
         {sortArticles(filterArticles(allArticles)).map((article) => (
           <li
-            key={uuid()}
+            key={article.filename}
             className="p-4 border rounded shadow cursor-pointer hover:bg-secondary"
-            onClick={() => {
-              console.log('hi');
-              handleArticleClick(article);
-            }}>
+            onClick={() => handleArticleClick(article)}
+          >
             <div className="flex justify-between items-center">
               <h2 className="text-2xl font-semibold">{article.title}</h2>
               <span className="text-sm text-gray-500">{article.filename}</span>

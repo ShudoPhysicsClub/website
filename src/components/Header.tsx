@@ -1,4 +1,3 @@
-import { v4 as uuidv4 } from 'uuid';
 import { icons, items } from '@/data/header';
 import { useNavigate } from 'react-router-dom';
 
@@ -14,18 +13,22 @@ const Header = () => {
         <nav>
           <ul className="flex space-x-8">
             {items.map((item) => (
-              <a key={uuidv4()} className="inline-flex tab text-lg hover:text-gray-500 transition" rel="noopener noreferrer" href={item.link}>
-                <div className="mr-1 flex items-center">{item.icon}</div>
-                <div className="ml-[7px] flex flex-col">
-                  <p className="text-[2.2dvh]">{item.jp}</p>
-                  <p className="text-[1.5dvh]">{item.name}</p>
-                </div>
-              </a>
+              <li key={item.link}>
+                <a className="inline-flex tab text-lg hover:text-gray-500 transition" rel="noopener noreferrer" href={item.link}>
+                  <div className="mr-1 flex items-center">{item.icon}</div>
+                  <div className="ml-[7px] flex flex-col">
+                    <p className="text-[2.2dvh]">{item.jp}</p>
+                    <p className="text-[1.5dvh]">{item.name}</p>
+                  </div>
+                </a>
+              </li>
             ))}
             {icons.map((item) => (
-              <a key={uuidv4()} className="inline-flex tab text-lg hover:text-gray-500 transition" rel="noopener noreferrer" href={item.link}>
-                <div className="mr-1 flex items-center">{item.icon}</div>
-              </a>
+              <li key={item.link}>
+                <a className="inline-flex tab text-lg hover:text-gray-500 transition" rel="noopener noreferrer" href={item.link}>
+                  <div className="mr-1 flex items-center">{item.icon}</div>
+                </a>
+              </li>
             ))}
           </ul>
         </nav>
