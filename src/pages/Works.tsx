@@ -5,7 +5,6 @@ import PageProps from '@/prop';
 import { mediaQuery, UseMediaQuery } from '@/hooks/UseMediaQuery';
 import { isSmartPhone } from '@/userAgent';
 import Work from '@/data/works';
-import HeaderSP from '@/components/HeaderSP';
 import Header from '@/components/Header';
 
 const Works = (prop: PageProps) => {
@@ -88,7 +87,7 @@ const Works = (prop: PageProps) => {
 
   return (
     <>
-      {isSmartphone ? <HeaderSP /> : <Header isMainPage={false} />}
+      <Header isSmartphone={isSmartphone} />
 
       <div className="container mx-auto p-4 max-w-5xl">
         <Helmet>

@@ -1,5 +1,4 @@
 import Header from '@/components/Header';
-import HeaderSP from '@/components/HeaderSP';
 import { mediaQuery, UseMediaQuery } from '@/hooks/UseMediaQuery';
 import PageProps from '@/prop';
 import { isSmartPhone } from '@/userAgent';
@@ -12,7 +11,7 @@ const WIP = (prop: PageProps) => {
 
   return (
     <>
-      {isSmartphone ? <HeaderSP /> : <Header isMainPage={false} />}
+      <Header isSmartphone={isSmartphone} />
       <Helmet>
         <title>{title}</title>
         <meta property="og:title" content={title} />

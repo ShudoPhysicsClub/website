@@ -11,7 +11,6 @@ import { Helmet } from 'react-helmet';
 import Article from '@/data/articles';
 import '@/styles/markdown.css';
 import { isSmartPhone } from '@/userAgent';
-import HeaderSP from '@/components/HeaderSP';
 import Header from '@/components/Header';
 import { mediaQuery, UseMediaQuery } from '@/hooks/UseMediaQuery';
 
@@ -40,7 +39,7 @@ const ArticlePage = () => {
 
   return (
     <>
-      {isSmartphone ? <HeaderSP /> : <Header isMainPage={false} />}
+      <Header isSmartphone={isSmartphone} />
       <div className="container mx-auto p-4 max-w-5xl">
         {article ? (
           <>

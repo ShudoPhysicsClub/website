@@ -1,5 +1,4 @@
 import Header from '@/components/Header';
-import HeaderSP from '@/components/HeaderSP';
 import { mediaQuery, UseMediaQuery } from '@/hooks/UseMediaQuery';
 import PageProps from '@/prop';
 import { isSmartPhone } from '@/userAgent';
@@ -12,7 +11,7 @@ const _404 = (prop: PageProps) => {
 
   return (
     <>
-      {isSmartphone ? <HeaderSP /> : <Header isMainPage={false} />}
+      <Header isSmartphone={isSmartphone} />
 
       <div className="flex items-center justify-center h-screen bg-gray-100">
         <Helmet>

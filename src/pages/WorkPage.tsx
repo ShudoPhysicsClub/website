@@ -13,7 +13,6 @@ import Work from '@/data/works';
 import '@/styles/markdown.css';
 import { isSmartPhone } from '@/userAgent';
 import { mediaQuery, UseMediaQuery } from '@/hooks/UseMediaQuery';
-import HeaderSP from '@/components/HeaderSP';
 import Header from '@/components/Header';
 
 const WorkPage = () => {
@@ -41,7 +40,7 @@ const WorkPage = () => {
 
   return (
     <>
-      {isSmartphone ? <HeaderSP /> : <Header isMainPage={false} />}
+      <Header isSmartphone={isSmartphone} />
 
       <div className="container mx-auto p-4 max-w-5xl">
         {work ? (

@@ -5,7 +5,6 @@ import { mediaQuery, UseMediaQuery } from '@/hooks/UseMediaQuery';
 import PageProps from '@/prop';
 import { isSmartPhone } from '@/userAgent';
 import { Helmet } from 'react-helmet';
-import HeaderSP from '@/components/HeaderSP';
 import Header from '@/components/Header';
 
 const HeroSection = ({ isSmartphone }: { isSmartphone: boolean }) => (
@@ -39,7 +38,7 @@ const Index = (prop: PageProps) => {
 
   return (
     <>
-      {isSmartphone ? <HeaderSP /> : <Header isMainPage />}
+      <Header isMainPage isSmartphone={isSmartphone} />
       <Helmet>
         <title>{title}</title>
         <meta property="og:title" content={title} />
