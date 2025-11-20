@@ -1,5 +1,5 @@
 import { ReactElement } from 'react';
-import { BsTwitterX, BsGithub, BsPeople, BsBriefcase, BsNewspaper } from 'react-icons/bs';
+import { BsTwitterX, BsGithub, /*BsPeople,*/ BsBriefcase, BsNewspaper } from 'react-icons/bs';
 
 export const items: { name: string; jp: string; link: string; icon: ReactElement }[] = [
   {
@@ -13,13 +13,13 @@ export const items: { name: string; jp: string; link: string; icon: ReactElement
     jp: '作品紹介',
     link: '/works',
     icon: <BsBriefcase size={'30'} />
-  },
-  {
-    name: 'MEMBERS',
-    jp: 'メンバー',
-    link: '/members',
-    icon: <BsPeople size={'30'} />
   }
+  // {
+  //   name: 'MEMBERS',
+  //   jp: 'メンバー',
+  //   link: '/members',
+  //   icon: <BsPeople size={'30'} />
+  // }
 ];
 
 export const icons: { link: string; icon: ReactElement; newTab: boolean }[] = [

@@ -1,15 +1,19 @@
 const DescriptionCard = ({ title, text }: DescriptionCardProps) => {
   return (
-    <div className="mt-10 relative z-10 items-center w-[100%] max-w-[960px] mx-auto px-[80px]">
-      <h2 className="text-left md:text-2xl leading-tight mb-4 font-bold text-2xl">{title}</h2>
-      <p className="text-lg">{text}</p>
-    </div>
+    <article className="card-surface px-6 py-7 sm:px-8 sm:py-9">
+      <h2 className="text-xl font-semibold text-slate-900 sm:text-2xl">{title}</h2>
+      {text ? (
+        <p className="mt-4 text-base leading-relaxed text-slate-600">{text}</p>
+      ) : (
+        <p className="mt-4 text-base text-slate-500">{'近日公開予定のコンテンツです。'}</p>
+      )}
+    </article>
   );
 };
 
 interface DescriptionCardProps {
   title: string;
-  text: string;
+  text?: string;
 }
 
 export default DescriptionCard;

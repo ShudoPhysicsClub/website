@@ -1,7 +1,7 @@
 export function isSmartPhone() {
-  if (navigator.userAgent.match(/iPhone|Android.+Mobile/)) {
-    return true;
-  } else {
+  if (typeof navigator === 'undefined') {
     return false;
   }
+
+  return /iPhone|Android.+Mobile/i.test(navigator.userAgent);
 }

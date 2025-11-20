@@ -3,13 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import Article from '@/data/articles';
 import PageProps from '@/prop';
-import { mediaQuery, UseMediaQuery } from '@/hooks/UseMediaQuery';
-import { isSmartPhone } from '@/userAgent';
 import Header from '@/components/Header';
 
 const Articles = (prop: PageProps) => {
   const title = `${prop.title} - 修道物理班`;
-  const isSmartphone = isSmartPhone() || UseMediaQuery(mediaQuery.smartphone);
 
   const [sortKey, setSortKey] = useState<string>('date');
   const [sortOrder, setSortOrder] = useState<string>('desc');
@@ -47,6 +44,7 @@ const Articles = (prop: PageProps) => {
         article.subtitle.toLowerCase().includes(query)
       );
     });
+  const visibleArticles = sortArticles(filterArticles(allArticles));
 
   useEffect(() => {
     const fetchArticles = async () => {
@@ -63,13 +61,13 @@ const Articles = (prop: PageProps) => {
   }, []);
 
   const searchBox = (
-    <div className="flex items-center">
+    <div className="flex w-full flex-col gap-3 sm:flex-row">
       <input
         type="text"
-        placeholder="検索..."
+        placeholder="キーワードで検索"
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
-        className="border p-2 rounded mr-2"
+        className="w-full flex-1 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base shadow-inner shadow-black/5 focus:border-indigo-400 focus:outline-none"
       />
       <select
         value={`${sortKey}-${sortOrder}`}
@@ -78,9 +76,9 @@ const Articles = (prop: PageProps) => {
           setSortKey(key);
           setSortOrder(order);
         }}
-        className="border p-2 rounded">
-        <option value="date-asc">{'作成日 昇順'}</option>
+        className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base font-medium text-slate-700 focus:border-indigo-400 focus:outline-none">
         <option value="date-desc">{'作成日 降順'}</option>
+        <option value="date-asc">{'作成日 昇順'}</option>
         <option value="title-asc">{'タイトル 昇順'}</option>
         <option value="title-desc">{'タイトル 降順'}</option>
         <option value="filename-asc">{'ファイル名 昇順'}</option>
@@ -91,41 +89,58 @@ const Articles = (prop: PageProps) => {
 
   return (
     <>
-      <Header isSmartphone={isSmartphone} />
-      <div className="container mx-auto p-4 max-w-5xl">
-        <Helmet>
-          <title>{title}</title>
-          <meta property="og:title" content={title} />
-          <meta name="twitter:title" content={title} />
-        </Helmet>
-        {isSmartphone ? (
-          <>
-            <h1 className="text-3xl font-bold">{'記事一覧'}</h1>
-            <div className="flex justify-between items-center mb-4">{searchBox}</div>
-          </>
-        ) : (
-          <div className="flex justify-between items-center mb-4">
-            <h1 className="text-3xl font-bold">{'記事一覧'}</h1>
-            {searchBox}
+      <Header />
+      <Helmet>
+        <title>{title}</title>
+        <meta property="og:title" content={title} />
+        <meta name="twitter:title" content={title} />
+      </Helmet>
+
+      <section className="border-b border-slate-200 bg-white">
+        <div className="section-shell py-14">
+          <p className="section-eyebrow text-slate-500">Articles</p>
+          <h1 className="section-heading">{'記事アーカイブ'}</h1>
+          <p className="section-subtitle max-w-2xl">{'文化祭の記録から日々の研究ログまで、班員の視点で綴られた記録をまとめています。'}</p>
+        </div>
+      </section>
+
+      <section className="section-shell space-y-8 pb-16 pt-8">
+        <div className="card-surface px-6 py-6 sm:px-10">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <p className="section-eyebrow text-slate-500">{'Search & Sort'}</p>
+              <h2 className="text-2xl font-semibold text-slate-900">{'読みたい記事を探す'}</h2>
+            </div>
+            <div className="w-full max-w-3xl">{searchBox}</div>
           </div>
-        )}
-        <ul className="space-y-4">
-          {sortArticles(filterArticles(allArticles)).map((article) => (
+        </div>
+
+        <ul className="grid gap-5">
+          {visibleArticles.map((article) => (
             <li
               key={article.filename}
-              className="p-4 border rounded shadow cursor-pointer hover:bg-secondary"
+              className="card-surface cursor-pointer rounded-3xl border border-transparent px-6 py-6 transition hover:-translate-y-0.5 hover:border-indigo-200"
               onClick={() => handleArticleClick(article)}>
-              <div className="flex justify-between items-center">
-                <h2 className="text-2xl font-semibold">{article.title}</h2>
-                <span className="text-sm text-gray-500">{article.filename}</span>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.4em] text-slate-400">{article.filename}</p>
+                  <h2 className="mt-1 text-2xl font-semibold text-slate-900">{article.title}</h2>
+                </div>
+                <div className="text-right text-sm text-slate-500">
+                  <p>{`著者: ${article.author}`}</p>
+                  <p>{`作成日: ${new Date(Date.parse(article.date)).toLocaleDateString()}`}</p>
+                </div>
               </div>
-              <p className="mt-2 text-gray-700">{truncateContent(article.subtitle)}</p>
-              <p className="text-gray-600">{`著者: ${article.author}`}</p>
-              <p className="text-gray-600">{`作成日: ${new Date(Date.parse(article.date)).toLocaleDateString()}`}</p>
+              <p className="mt-4 text-base text-slate-600">{truncateContent(article.subtitle)}</p>
             </li>
           ))}
         </ul>
-      </div>
+        {!visibleArticles.length && (
+          <div className="card-surface px-8 py-10 text-center text-slate-600">
+            {'条件に合致する記事はありません。検索条件を変更してみてください。'}
+          </div>
+        )}
+      </section>
     </>
   );
 };

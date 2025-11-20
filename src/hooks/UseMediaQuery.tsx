@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 
 export const mediaQuery = {
-  smartphone: 'width < 752px',
-  tablet: '752px <= width < 1122px',
-  pc: '1122px <= width'
+  smartphone: '(max-width: 751px)',
+  tablet: '(min-width: 752px) and (max-width: 1121px)',
+  pc: '(min-width: 1122px)'
 };
 
 export const UseMediaQuery = (query: string) => {
-  const formattedQuery = `(${query})`;
+  const formattedQuery = query;
   const [match, setMatch] = useState(matchMedia(formattedQuery).matches);
 
   useEffect(() => {

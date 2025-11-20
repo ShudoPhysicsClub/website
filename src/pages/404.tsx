@@ -1,32 +1,34 @@
 import Header from '@/components/Header';
-import { mediaQuery, UseMediaQuery } from '@/hooks/UseMediaQuery';
 import PageProps from '@/prop';
-import { isSmartPhone } from '@/userAgent';
 import { Helmet } from 'react-helmet';
 
 const _404 = (prop: PageProps) => {
   const title = `${prop.title} - 修道物理班`;
 
-  const isSmartphone = isSmartPhone() || UseMediaQuery(mediaQuery.smartphone);
-
   return (
     <>
-      <Header isSmartphone={isSmartphone} />
+      <Header />
 
-      <div className="flex items-center justify-center h-screen bg-gray-100">
-        <Helmet>
-          <title>{title}</title>
-          <meta property="og:title" content={title} />
-          <meta name="twitter:title" content={title} />
-        </Helmet>
-        <div className="text-center">
-          <h1 className="text-6xl font-bold text-gray-800">{'404'}</h1>
-          <p className="text-2xl text-gray-600 mt-4">{'お探しのページが見つかりませんでした。'}</p>
-          <a href="/" className="mt-6 inline-block px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-700">
-            {'ホームに戻る'}
-          </a>
+      <Helmet>
+        <title>{title}</title>
+        <meta property="og:title" content={title} />
+        <meta name="twitter:title" content={title} />
+      </Helmet>
+
+      <section className="flex min-h-[70vh] items-center border-b border-slate-200 bg-white">
+        <div className="section-shell">
+          <div className="card-surface -mt-10 px-8 py-12 text-center">
+            <p className="section-eyebrow text-slate-500">{'Error 404'}</p>
+            <h1 className="mt-4 text-5xl font-bold text-slate-900">{'ページが見つかりません'}</h1>
+            <p className="mt-4 text-lg text-slate-600">{'URLが正しいかご確認のうえ、ホームに戻って操作をやり直してください。'}</p>
+            <a
+              href="/"
+              className="mt-8 inline-flex items-center justify-center rounded-full bg-slate-900 px-8 py-3 text-base font-semibold text-white">
+              {'ホームへ戻る'}
+            </a>
+          </div>
         </div>
-      </div>
+      </section>
     </>
   );
 };
